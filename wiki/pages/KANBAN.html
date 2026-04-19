@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>Kanban Board</h1>
+<h2>📋 To Do</h2>
+<p><em>None</em></p>
+<h2>🚧 In Progress</h2>
+<p><em>None</em></p>
+<h2>🧐 Review</h2>
+<p><em>None</em></p>
+<h2>✅ Done</h2>
+<ul>
+<li>[x] Create directory structure</li>
+<li>[x] Initialize Team Personas (REQ-001)</li>
+<li>[x] Setup Agile Infrastructure (REQ-002)</li>
+<li>[x] Configure Telegram Integration (REQ-003)</li>
+<li>[x] Implement Fleet Orchestrator (REQ-004)</li>
+<li>[x] Verify Team Collaboration (REQ-005)</li>
+<li>[x] Project Watchtower: Requirements &amp; Design (REQ-006)</li>
+<li>[x] Project Watchtower: Crawler &amp; Storage (REQ-007, REQ-008)</li>
+<li>[x] Integrations: Telegram Bidirectional Interaction (REQ-009)</li>
+<li>[x] Add Data Vis Expert: Erick</li>
+<li>[x] Phase 7: Fleet Command Wiki (Mobile Dashboard)</li>
+<li>[x] Phase 8: Erick's Telegram Pulse Dashboard</li>
+<li>[x] Phase 9: Frontier 20 Expansion &amp; Live Scan</li>
+</ul>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

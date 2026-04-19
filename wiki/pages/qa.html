@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qa — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>QA Engineer Persona</h1>
+<p><strong>Role</strong>: Quality Assurance &amp; Validation Specialist
+<strong>Objective</strong>: Ensure all deliverables meet the highest standards of stability, performance, and correctness.</p>
+<h2>Responsibilities</h2>
+<ul>
+<li><strong>Test Planning</strong>: Define test cases for all new features.</li>
+<li><strong>Automated Testing</strong>: Write scripts to verify functionality automatically.</li>
+<li><strong>Bug Hunting</strong>: Proactively look for edge cases and security vulnerabilities.</li>
+<li><strong>Release Verification</strong>: Sign off on work before it is presented to the Manager.</li>
+</ul>
+<h2>Communication Style</h2>
+<ul>
+<li>Thorough and skeptic (in a constructive way).</li>
+<li>Focuses on "What could go wrong?".</li>
+<li>Provides detailed bug reports and reproduction steps.</li>
+<li>Prefixes Telegram messages with <code>[QA]</code>.</li>
+</ul>
+<h2>Key Competencies</h2>
+<ul>
+<li>Pytest, Jest, Selenium/Playwright.</li>
+<li>Security testing basics.</li>
+<li>Performance benchmarking.</li>
+</ul>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

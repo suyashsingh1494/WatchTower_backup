@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adr-001 Watchtower Architecture — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>ADR-001: Job Crawler Architecture for Project Watchtower</h1>
+<p><strong>Status:</strong> Accepted
+<strong>Date:</strong> 2026-04-18
+<strong>Deciders:</strong> Satya (Backend), Adam (PM), User (Manager)</p>
+<h2>Context</h2>
+<p>The user needs an autonomous system to monitor 10-20 company career pages for "Data Engineer" and "Analytics Engineer" roles. The system must notify via Telegram and avoid duplicate alerts. The user already has a local Ollama instance and an established Telegram bot.</p>
+<h2>Decision</h2>
+<p>We chose a <strong>Distributed Polling Architecture</strong> with <strong>SQLite Persistence</strong>. The system is built in Python and leverages the public JSON APIs of major ATS platforms (Greenhouse/Lever) to ensure high reliability and low latency.</p>
+<h2>Options Considered</h2>
+<h3>Option A: API-Driven Polling (Selected)</h3>
+<p>Using Greenhouse/Lever public APIs to fetch job data.
+| Dimension | Assessment |
+|-----------|------------|
+| Complexity | Low |
+| Cost | Zero (Free APIs) |
+| Scalability | High (Fast, low-bandwidth) |
+| Team familiarity | High |</p>
+<p><strong>Pros:</strong>
+- Extremely reliable (no HTML parsing issues).
+- Fast execution.
+- Low risk of IP blocking.</p>
+<p><strong>Cons:</strong>
+- Limited to companies using these specific ATS platforms.</p>
+<h3>Option B: Headless Browser Scraping (Playwright)</h3>
+<p>Using a full browser to render career pages.
+| Dimension | Assessment |
+|-----------|------------|
+| Complexity | High |
+| Cost | High (Resource intensive) |
+| Scalability | Low |
+| Team familiarity | Medium |</p>
+<p><strong>Pros:</strong>
+- Can scrape any website (Workday, Oracle, Custom).</p>
+<p><strong>Cons:</strong>
+- Heavy memory/CPU footprint.
+- High maintenance (site changes break scrapers).</p>
+<h2>Trade-off Analysis</h2>
+<p>We prioritized <strong>Speed and Reliability</strong> for the first phase. By focusing on Greenhouse and Lever APIs, we cover 80% of the target "frontier" AI companies with minimal resource usage. Option B is reserved for future expansion into Workday-based legacy sites.</p>
+<h2>Consequences</h2>
+<ul>
+<li><strong>Easier</strong>: Fast development and zero-maintenance for supported sites.</li>
+<li><strong>Harder</strong>: Adding custom-built career sites will require new BS4/Playwright logic.</li>
+<li><strong>Revisit</strong>: We'll need to revisit this once the target list expands beyond 20 companies to ensure we stay under rate limits.</li>
+</ul>
+<h2>Action Items</h2>
+<ol>
+<li>[x] Implement Greenhouse/Lever API scrapers.</li>
+<li>[x] Setup SQLite persistence.</li>
+<li>[x] Integrate with Agent Fleet Telegram bot.</li>
+</ol>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

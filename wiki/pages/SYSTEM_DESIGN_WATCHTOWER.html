@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Watchtower — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>System Design: Project Watchtower</h1>
+<p><strong>Architect</strong>: Satya Bandiya (Backend Engineer)
+<strong>Status</strong>: PROPOSED
+<strong>Description</strong>: Technical design for a distributed job crawler with state persistence and Telegram integration.</p>
+<h2>🏗 High-Level Architecture</h2>
+<pre><code class="language-mermaid">graph TD
+    A[Scheduler] --&gt; B[Crawler Engine]
+    B --&gt; C{ATS Type?}
+    C -- Greenhouse --&gt; D[Greenhouse API Parser]
+    C -- Lever --&gt; E[Lever API Parser]
+    C -- Custom --&gt; F[BS4 Scraper]
+    D &amp; E &amp; F --&gt; G[Job Filter]
+    G --&gt; H[Persistence: SQLite]
+    H --&gt; I[Notification Service]
+    I --&gt; J[Telegram Bot]
+</code></pre>
+<h2>🛠 Component Details</h2>
+<h3>1. Crawler Engine (<code>crawler.py</code>)</h3>
+<ul>
+<li><strong>Library</strong>: <code>httpx</code> for async requests.</li>
+<li><strong>Pattern Matching</strong>: Detects ATS based on URL (e.g., <code>boards.greenhouse.io</code>, <code>jobs.lever.co</code>).</li>
+<li><strong>Keyword Logic</strong>: RegEx for "Data Engineer" and "Analytics Engineer" in titles and descriptions.</li>
+</ul>
+<h3>2. Storage Layer (<code>storage.py</code>)</h3>
+<ul>
+<li><strong>Technology</strong>: SQLite.</li>
+<li><strong>Schema</strong>:<ul>
+<li><code>jobs</code> (id: PK, company: str, title: str, link: str, hash: str, notified: bool, created_at: timestamp)</li>
+</ul>
+</li>
+<li><strong>Hash Logic</strong>: <code>SHA256(company + link)</code> to uniquely identify job postings regardless of title variations.</li>
+</ul>
+<h3>3. Telegram Link</h3>
+<ul>
+<li>Integrates with <code>team/.env</code> credentials.</li>
+<li>Retries on 429 (Rate Limit) responses using exponential backoff.</li>
+</ul>
+<h2>🚀 Scalability &amp; Resilience</h2>
+<ul>
+<li><strong>Randomized Jitter</strong>: Crawls include a random sleep (10-30s) between companies to avoid WAF (Web Application Firewall) triggers.</li>
+<li><strong>Stateless Crawling</strong>: Each run is independent, syncing state from SQLite before starting.</li>
+</ul>
+<h2>⚠️ Known Constraints</h2>
+<ul>
+<li><strong>Workday</strong>: Hard to scrape without a browser. Phase 1 will focus on API-driven ATS (Greenhouse/Lever) which cover 80% of target startups.</li>
+</ul>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

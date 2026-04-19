@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="pages/qa.html">Qa</a>
+<a href="pages/backend.html">Backend</a>
+<a href="pages/erick.html">Erick</a>
+<a href="pages/frontend.html">Frontend</a>
+<a href="pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="pages/KANBAN.html">Kanban</a>
+<a href="pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="pages/BACKLOG.html">Backlog</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>Agent Fleet: Agile Development System</h1>
+<p>Welcome to your autonomous development team. This system coordinates four specialized agents (PM, Backend, Frontend, and QA) to manage your projects using an Agile workflow.</p>
+<h2>📁 Directory Structure</h2>
+<ul>
+<li><code>personas/</code>: Definitions and system prompts for each agent.</li>
+<li><code>agile/</code>: The "Source of Truth" for tasks, requirements, and status.</li>
+<li><code>utils/</code>: Helper scripts for Telegram integration.</li>
+<li><code>fleet_orchestrator.py</code>: The main engine that powers the agent collaboration.</li>
+</ul>
+<h2>🚀 Getting Started</h2>
+<h3>1. Configure Telegram</h3>
+<ul>
+<li>Open <code>@BotFather</code> on Telegram and create a new bot. Copy the <strong>Token</strong>.</li>
+<li>Add the bot to your group chat.</li>
+<li>Create a <code>.env</code> file in this directory (copy from <code>.env.example</code>).</li>
+<li>Run the helper to find your <strong>Chat ID</strong>:
+  <code>bash
+  source .venv/bin/activate
+  python3 utils/telegram_helper.py</code></li>
+<li>Paste the Chat ID into your <code>.env</code>.</li>
+</ul>
+<h3>2. Start Ollama</h3>
+<p>Ensure your local Ollama server is running. You can verify it by running:</p>
+<pre><code class="language-bash">ollama list
+</code></pre>
+<p>The system defaults to <code>llama3:8b</code>. You can change this in <code>.env</code>.</p>
+<h3>3. Run the Fleet</h3>
+<p>To start a collaboration session based on the current backlog:</p>
+<pre><code class="language-bash">python3 fleet_orchestrator.py
+</code></pre>
+<h2>📋 Agile Workflow</h2>
+<ol>
+<li><strong>Manager (You)</strong>: Add requirements to <code>agile/BACKLOG.md</code>.</li>
+<li><strong>PM Agent</strong>: Breaks requirements into tasks in <code>agile/KANBAN.md</code>.</li>
+<li><strong>Execution</strong>: Run <code>fleet_orchestrator.py</code> to have the agents discuss and plan the implementation in your Telegram group.</li>
+<li><strong>Validation</strong>: The QA agent will propose a test plan.</li>
+<li><strong>Approval</strong>: You review the discussion and code, then mark tasks as "Done" in the Kanban board.</li>
+</ol>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
