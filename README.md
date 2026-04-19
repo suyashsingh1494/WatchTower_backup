@@ -5,6 +5,7 @@ Welcome to your autonomous development team. This system coordinates four specia
 ## 📁 Directory Structure
 - `personas/`: Definitions and system prompts for each agent.
 - `agile/`: The "Source of Truth" for tasks, requirements, and status.
+  - [Full System Design](agile/SYSTEM_DESIGN_FULL.md)
 - `utils/`: Helper scripts for Telegram integration.
 - `fleet_orchestrator.py`: The main engine that powers the agent collaboration.
 

@@ -1,15 +1,22 @@
 # Kanban Board
 
 ## 📋 To Do
-*None*
+- [ ] **REQ-006**: Autonomous Resume Evaluator (Ollama matching)
+- [ ] **REQ-007**: Semantic Search for Intel Hub (Vector discovery)
+- [ ] **REQ-008**: Telegram CRM Commands (/applied tracking)
+- [ ] **REQ-009**: Automated Daily Content Yield (Add 1 per day)
+- [ ] **REQ-010**: Dynamic Dashboard Stats (Live DB injection)
 
 ## 🚧 In Progress
 *None*
 
 ## 🧐 Review
-- [ ] **REQ-010**: Verify `job-search/index.html` and `job-search/intel.html` deploy correctly to `suyashsingh.com/job-search` — needs GitHub Pages commit
+*None*
 
 ## ✅ Done
+- [x] Create End-to-End System Design (Full Blueprint)
+- [x] Implement Dynamic Templating Engine (build_dashboards.py)
+- [x] Centralize Shared CSS (global.css)
 - [x] Create directory structure
 - [x] Initialize Team Personas (REQ-001)
 - [x] Setup Agile Infrastructure (REQ-002)
