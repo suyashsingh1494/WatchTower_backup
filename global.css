@@ -1,0 +1,173 @@
+/* 
+   Watchtower Global Design System 
+   Shared styles for Job Search and Intelligence Hub
+*/
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:        #080c14;
+  --bg-2:      #0c0c0c;
+  --bg-card:   rgba(255,255,255,.035);
+  --bg-hover:  rgba(0,82,204,.12);
+  --border:    rgba(255,255,255,.07);
+  --border-b:  rgba(255,255,255,.12);
+  --blue:      #0052cc;
+  --blue-lt:   #60a5fa;
+  --text:      rgba(255,255,255,.88);
+  --text-dim:  rgba(255,255,255,.45);
+  --text-mute: rgba(255,255,255,.22);
+  --green:     #22c55e;
+  --amber:     #f59e0b;
+  --red:       #ef4444;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes pulse { 0%{transform:scale(1);opacity:.9} 100%{transform:scale(2.4);opacity:0} }
+
+.fade-1 { animation: fadeUp .7s .1s both; }
+.fade-2 { animation: fadeUp .7s .25s both; }
+.fade-3 { animation: fadeUp .7s .4s both; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(8,12,20,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: .7rem 0;
+}
+.nav-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.nav-logo {
+  display:flex; align-items:center; gap:.75rem; text-decoration:none;
+}
+.nav-logo .mark {
+  width:28px; height:28px; background:var(--blue);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.nav-logo .mark span {
+  font-family:'Bebas Neue'; color:white; font-size:.9rem; letter-spacing:.05em;
+}
+.nav-logo .wordmark {
+  font-family:'IBM Plex Mono'; font-size:.65rem; font-weight:600;
+  letter-spacing:.1em; color:white;
+}
+.nav-logo .sub {
+  font-family:'IBM Plex Mono'; font-size:.46rem; letter-spacing:.14em;
+  color: var(--text-dim); display:block;
+}
+.nav-right { display:flex; align-items:center; gap:1.25rem; }
+.nav-link {
+  font-family:'IBM Plex Mono'; font-size:.56rem; font-weight:500;
+  letter-spacing:.12em; color:var(--text-dim); text-decoration:none;
+  transition: color .2s;
+}
+.nav-link:hover, .nav-link.active { color:white; }
+.nav-back {
+  font-family:'IBM Plex Mono'; font-size:.56rem; font-weight:500;
+  letter-spacing:.12em; color:var(--text-mute); text-decoration:none;
+  transition: color .2s;
+}
+.nav-back:hover { color:white; }
+.live-dot {
+  display:flex; align-items:center; gap:.45rem;
+  font-family:'IBM Plex Mono'; font-size:.52rem; letter-spacing:.14em; color:var(--text-dim);
+}
+.live-dot .dot {
+  position:relative; width:6px; height:6px; border-radius:50%; background:var(--green);
+}
+.live-dot .dot::before {
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:var(--green); animation:pulse 1.6s ease-out infinite;
+}
+
+/* ── HERO FOUNDATION ── */
+.hero {
+  padding: 5rem 0 0;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,82,204,.06) 0%, transparent 100%);
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 52px 52px; opacity: .8;
+}
+.hero-inner {
+  max-width:1320px; margin:0 auto; padding:2rem 1.5rem 3.5rem;
+  display:grid; grid-template-columns: 58% 42%; gap:4rem; align-items: center; position:relative;
+}
+.hero-title-block { display:flex; flex-direction: column; gap:.5rem; }
+.eyebrow {
+  font-family:'IBM Plex Mono'; font-size:.55rem; font-weight:600;
+  letter-spacing:.3em; color:var(--blue); margin-bottom: 1rem;
+}
+h1 {
+  font-family:'Bebas Neue'; font-size:clamp(3.5rem, 9vw, 8.5rem);
+  line-height:.88; letter-spacing:.02em; color:white; margin-bottom: 1.5rem;
+}
+h1 .accent { color:var(--blue-lt); }
+h1 .stroke { -webkit-text-stroke: 1.5px white; color: transparent; }
+.hero-sub {
+  font-family:'EB Garamond'; font-size:1.15rem; letter-spacing:.02em;
+  color:var(--text-dim); max-width:520px; line-height:1.7;
+}
+
+.hero-right {
+  display: flex; flex-direction: column; gap: 2rem;
+  padding-right: 2.5rem;
+  margin-left: -1rem;
+}
+
+.prep-box {
+  background: var(--bg-card); 
+  border: 1px solid var(--border-b); 
+  padding: 2rem; 
+  position: relative; 
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+.prep-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+  border-color: rgba(255,255,255,0.2);
+}
+.prep-box:hover .accent-bar-blue { box-shadow: 0 0 16px var(--blue); }
+.prep-box:hover .accent-bar-amber { box-shadow: 0 0 16px var(--amber); }
+
+.accent-bar-blue { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--blue); transition: box-shadow 0.3s;}
+.accent-bar-amber { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--amber); transition: box-shadow 0.3s;}
+
+/* ── COMMON SECTIONS ── */
+.section {
+  max-width:1320px; margin:0 auto; padding:3rem 1.5rem;
+}
+.section-header {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:1.75rem; flex-wrap:wrap; gap:1rem;
+}
+.section-title {
+  font-family:'Bebas Neue'; font-size:clamp(1.6rem,3vw,2.5rem);
+  letter-spacing:.04em; color:white; line-height:1;
+}

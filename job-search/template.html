@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Search Intelligence — Suyash Singh</title>
+  <meta name="description" content="Real-time job search dashboard tracking Data Engineering opportunities at top-tier tech companies." />
+  <link rel="canonical" href="https://suyashsingh.com/job-search" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../global.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="https://suyashsingh.com" class="nav-logo">
+        <div class="mark"><span>SS</span></div>
+        <div>
+          <div class="wordmark">SUYASH SINGH</div>
+          <span class="sub">LIVE JOB UPDATES</span>
+        </div>
+      </a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-link active">JOBS</a>
+        <a href="/intelligence-hub" class="nav-link">INTERVIEW INTEL</a>
+        <div class="live-dot">
+          <div class="dot"></div>
+          LIVE FEED
+        </div>
+        <div class="refresh-badge">REFRESHED <span id="nav-refresh-time">—</span></div>
+        <a href="https://suyashsingh.com" class="nav-back">← PORTFOLIO</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO (expanded branding) -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-title-block">
+          <div class="eyebrow">/ WATCHTOWER HQ</div>
+          <h1>
+            JOB SEARCH<br>
+            <span class="accent">COMMAND</span><br>
+            <span class="stroke">CENTER</span><span style="animation:blink 1s step-end infinite;color:var(--blue);font-family:'IBM Plex Mono';font-size:.3em;vertical-align:top;margin-left:.08em">|</span>
+          </h1>
+        </div>
+        <p class="hero-sub">Autonomous intelligence tracking Data Engineering at elite tech companies. Aggregating signals at exabyte scale.</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="prep-box">
+          <div class="accent-bar-blue"></div>
+          <div style="font-family:'IBM Plex Mono'; font-size:.5rem; letter-spacing:.15em; color:var(--blue-lt); margin-bottom:1.25rem;">/ WATCHTOWER LIVE</div>
+          <div style="font-family: 'Bebas Neue'; font-size: 2.2rem; color: white; line-height: 1; margin-bottom: 1rem;">GET INSTANT ALERTS</div>
+          <div style="font-family: 'EB Garamond'; font-size: 1rem; color: var(--text-dim); margin-bottom: 2rem;">Receive push notifications for top-tier Data Engineering roles directly via Telegram.</div>
+          <a href="https://t.me/WatchTowerLive_Bot" style="display: inline-block; background: var(--blue); color: white; font-family: 'IBM Plex Mono'; font-size: .6rem; font-weight: 600; padding: .8rem 1.5rem; text-decoration: none; letter-spacing: .1em;" target="_blank">CONNECT BOT →</a>
+        </div>
+
+        <div class="prep-box">
+          <div class="accent-bar-amber"></div>
+          <div style="font-family:'IBM Plex Mono'; font-size:.5rem; letter-spacing:.15em; color:var(--amber); margin-bottom:1.25rem;">/ INTERVIEW PREP</div>
+          <div style="font-family: 'Bebas Neue'; font-size: 2.2rem; color: white; line-height: 1; margin-bottom: 1rem;">INTELLIGENCE HUB</div>
+          <div style="font-family: 'EB Garamond'; font-size: 1rem; color: var(--text-dim); margin-bottom: 2rem;">Explore core architecture and coding drills tailored for elite Data Engineering interviews.</div>
+          <a href="/intelligence-hub" style="display: inline-block; background: var(--amber); color: #080c14; font-family: 'IBM Plex Mono'; font-size: .6rem; font-weight: 600; padding: .8rem 1.5rem; text-decoration: none; letter-spacing: .1em;">ENTER PORTAL →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT CARDS -->
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card fade-1">
+      <div class="stat-label">TOTAL POSITIONS</div>
+      <div class="stat-value" id="stat-total">37<span class="unit">+</span></div>
+      <div class="stat-sub">ACTIVELY MONITORED</div>
+    </div>
+    <div class="stat-card fade-1">
+      <div class="stat-label">COMPANIES</div>
+      <div class="stat-value">17<span class="unit"></span></div>
+      <div class="stat-sub">ELITE TIER TARGETS</div>
+    </div>
+    <div class="stat-card fade-2">
+      <div class="stat-label">ELITE ROLES</div>
+      <div class="stat-value" id="stat-elite">—</div>
+      <div class="stat-sub">STAFF / SR. LEVEL</div>
+    </div>
+    <div class="stat-card fade-2">
+      <div class="stat-label">LAST SCAN</div>
+      <div class="stat-value" style="font-size:clamp(1.2rem,2.5vw,2rem);" id="stat-last">TODAY</div>
+      <div class="stat-sub">AUTO-CRAWL · 6HR CYCLE</div>
+    </div>
+    <div class="stat-card fade-3">
+      <div class="stat-label">TOP MARKET</div>
+      <div class="stat-value" style="font-size:clamp(1rem,2vw,1.6rem);">AIRBNB</div>
+      <div class="stat-sub">5 OPEN POSITIONS</div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-sep">◆</span>AIRBNB · 5 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>DATABRICKS · 4 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>STRIPE · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>ANTHROPIC · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>JANESTREET · 3 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>FIGMA · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>ROBINHOOD · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>COINBASE · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>PINTEREST · 3 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>NEURALINK · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>CLOUDFLARE · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>AIRTABLE · 3 AI ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>TOGETHERAI · 3 ROLES</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-sep">◆</span>AIRBNB · 5 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>DATABRICKS · 4 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>STRIPE · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>ANTHROPIC · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>JANESTREET · 3 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>FIGMA · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>ROBINHOOD · 2 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>COINBASE · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>PINTEREST · 3 ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>NEURALINK · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>CLOUDFLARE · 1 ROLE</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>AIRTABLE · 3 AI ROLES</span>
+      <span class="ticker-item"><span class="ticker-sep">◆</span>TOGETHERAI · 3 ROLES</span>
+    </div>
+  </div>
+
+  <!-- COMPANY BREAKDOWN -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">/ COMPANY BREAKDOWN</div>
+        <div class="section-title">MARKET COVERAGE</div>
+      </div>
+      <div class="section-count">17 COMPANIES · 37 TOTAL POSITIONS</div>
+    </div>
+    <div class="company-grid" id="company-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- JOB LISTINGS -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">/ LIVE POSITIONS</div>
+        <div class="section-title">ALL JOB LISTINGS</div>
+      </div>
+    </div>
+
+    <!-- Filters + Search -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">ALL <span style="opacity:.5;margin-left:.3rem">37</span></button>
+      <button class="filter-btn" data-filter="Staff" onclick="setFilter('Staff',this)">STAFF</button>
+      <button class="filter-btn" data-filter="Senior" onclick="setFilter('Senior',this)">SENIOR</button>
+      <button class="filter-btn" data-filter="Manager" onclick="setFilter('Manager',this)">MANAGER</button>
+      <button class="filter-btn" data-filter="Analytics" onclick="setFilter('Analytics',this)">ANALYTICS</button>
+      <button class="filter-btn" data-filter="Platform" onclick="setFilter('Platform',this)">PLATFORM</button>
+      <div class="search-wrap" style="margin-left:auto">
+        <input class="search-input" type="text" placeholder="Search company or role..." id="search-input" oninput="doSearch(this.value)">
+      </div>
+      <div class="filter-count" id="filter-count">Showing 37 of 37</div>
+    </div>
+
+    <div class="job-table-wrap">
+      <table class="job-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>COMPANY</th>
+            <th>ROLE</th>
+            <th>LEVEL</th>
+            <th>DETECTED</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="job-tbody">
+          <!-- Rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">SUYASH<span>.</span>SINGH</div>
+      <div class="footer-links">
+        <a href="https://suyashsingh.com">PORTFOLIO</a>
+        <a href="https://www.linkedin.com/in/isuyash14/" target="_blank">LINKEDIN</a>
+        <a href="https://x.com/isuyash14" target="_blank">𝕏 · 40K</a>
+      </div>
+      <div class="footer-meta">PROJECT WATCHTOWER · AUTONOMOUS JOB INTELLIGENCE · © 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ═══════════════════ DATA ═══════════════════ */
+    const JOBS = [
+      { id:29, company:"Airbnb",      title:"Staff Software Engineer, Data Engineering",              link:"https://careers.airbnb.com/positions/7095225?gh_jid=7095225",   date:"2026-04-18" },
+      { id:28, company:"Airbnb",      title:"Staff Analytics Engineer",                                link:"https://careers.airbnb.com/positions/7733495?gh_jid=7733495",   date:"2026-04-18" },
+      { id:27, company:"Airbnb",      title:"Senior Staff Data Engineer, Marketplaces DNA",            link:"https://careers.airbnb.com/positions/7463663?gh_jid=7463663",   date:"2026-04-18" },
+      { id:26, company:"Airbnb",      title:"Senior Data Engineer, Payments",                          link:"https://careers.airbnb.com/positions/7256787?gh_jid=7256787",   date:"2026-04-18" },
+      { id:25, company:"Airbnb",      title:"Senior Data Engineer, BizTech",                           link:"https://careers.airbnb.com/positions/7640881?gh_jid=7640881",   date:"2026-04-18" },
+      { id:7,  company:"Airtable",    title:"AI Analytics Engineer (Marketing Analytics)",             link:"https://job-boards.greenhouse.io/airtable/jobs/8434307002",      date:"2026-04-18" },
+      { id:6,  company:"Airtable",    title:"AI Analytics Engineer (Business Analytics)",              link:"https://job-boards.greenhouse.io/airtable/jobs/8470036002",      date:"2026-04-18" },
+      { id:5,  company:"Airtable",    title:"AI Analytics Engineer (AI & Analytics Platform)",         link:"https://job-boards.greenhouse.io/airtable/jobs/8434287002",      date:"2026-04-18" },
+      { id:4,  company:"Anthropic",   title:"Data Engineer, Safeguards",                               link:"https://job-boards.greenhouse.io/anthropic/jobs/5156057008",     date:"2026-04-18" },
+      { id:22, company:"Brex",        title:"Data Engineer",                                           link:"https://www.brex.com/careers/8366850002?gh_jid=8366850002",     date:"2026-04-18" },
+      { id:21, company:"Brex",        title:"Data Engineer",                                           link:"https://www.brex.com/careers/8510493002?gh_jid=8510493002",     date:"2026-04-18" },
+      { id:33, company:"Cloudflare",  title:"Analytics Engineer, FinTech",                             link:"https://boards.greenhouse.io/cloudflare/jobs/7649684",           date:"2026-04-19" },
+      { id:34, company:"Coinbase",    title:"Senior Analytics Engineer (Platform - Financial Analytics)",link:"https://www.coinbase.com/careers/positions/7736521",          date:"2026-04-19" },
+      { id:12, company:"Databricks",  title:"Sr. Product Manager, Data Engineering",                   link:"https://databricks.com/company/careers/open-positions/job?gh_jid=6322654002", date:"2026-04-18" },
+      { id:11, company:"Databricks",  title:"Manager, Big Data Architecture – Professional Services",  link:"https://databricks.com/company/careers/open-positions/job?gh_jid=8439078002", date:"2026-04-18" },
+      { id:3,  company:"Databricks",  title:"Sr. Software Engineer - Data Engineering",                link:"https://databricks.com/company/careers/open-positions/job?gh_jid=8300574002", date:"2026-04-18" },
+      { id:2,  company:"Databricks",  title:"Sr Analytics Engineer - GTM Strategy and Operations",     link:"https://databricks.com/company/careers/open-positions/job?gh_jid=8479036002", date:"2026-04-18" },
+      { id:35, company:"Elastic",     title:"Data Engineer II - Platform Analytics",                   link:"https://jobs.elastic.co/jobs?gh_jid=7614519",                    date:"2026-04-19" },
+      { id:37, company:"Figma",       title:"Data Platform Engineer",                                  link:"https://boards.greenhouse.io/figma/jobs/5840332004",             date:"2026-04-19" },
+      { id:1,  company:"Figma",       title:"Data Engineer",                                           link:"https://boards.greenhouse.io/figma/jobs/5220003004",             date:"2026-04-18" },
+      { id:24, company:"Instacart",   title:"Senior Analytics Engineer, Marketing",                    link:"https://instacart.careers/job/?gh_jid=7754354",                  date:"2026-04-18" },
+      { id:23, company:"Instacart",   title:"Data Engineering Manager, Core Experience & Incentives",  link:"https://instacart.careers/job/?gh_jid=7786900",                  date:"2026-04-18" },
+      { id:15, company:"Jane Street", title:"Data Engineer",                                           link:"https://job-boards.greenhouse.io/janestreet/jobs/7668113002",    date:"2026-04-18" },
+      { id:14, company:"Jane Street", title:"Data Engineer",                                           link:"https://job-boards.greenhouse.io/janestreet/jobs/6558007002",    date:"2026-04-18" },
+      { id:13, company:"Jane Street", title:"Data Engineer",                                           link:"https://job-boards.greenhouse.io/janestreet/jobs/7229633002",    date:"2026-04-18" },
+      { id:16, company:"Jump Trading",title:"Data Engineer | Post Trade Analytics",                    link:"https://www.jumptrading.com/hr/job?gh_jid=7495806",              date:"2026-04-18" },
+      { id:36, company:"Neuralink",   title:"Software Engineer, Data Engineering",                     link:"https://boards.greenhouse.io/neuralink/jobs/6521553003",          date:"2026-04-19" },
+      { id:32, company:"Pinterest",   title:"Staff Data Engineer, tvScientific",                        link:"https://www.pinterestcareers.com/jobs/?gh_jid=7642253",          date:"2026-04-18" },
+      { id:31, company:"Pinterest",   title:"Staff Data Engineer, tvScientific",                        link:"https://www.pinterestcareers.com/jobs/?gh_jid=7642270",          date:"2026-04-18" },
+      { id:30, company:"Pinterest",   title:"Sr. Data Engineer, tvScientific",                          link:"https://www.pinterestcareers.com/jobs/?gh_jid=7642272",          date:"2026-04-18" },
+      { id:20, company:"Robinhood",   title:"Senior Software Engineer, Data Engineering",               link:"https://boards.greenhouse.io/robinhood/jobs/4738660",            date:"2026-04-18" },
+      { id:19, company:"Robinhood",   title:"Senior Analytics Engineer, Corporate Strategy",            link:"https://boards.greenhouse.io/robinhood/jobs/7346630",            date:"2026-04-18" },
+      { id:18, company:"Stripe",      title:"Staff Engineer, Data Engineering Solutions",               link:"https://stripe.com/jobs/search?gh_jid=7548037",                  date:"2026-04-18" },
+      { id:17, company:"Stripe",      title:"Engineering Manager, Data Engineering Solutions",          link:"https://stripe.com/jobs/search?gh_jid=7496118",                  date:"2026-04-18" },
+      { id:10, company:"Together AI", title:"Staff Analytics Engineer — Data Warehouse",               link:"https://job-boards.greenhouse.io/togetherai/jobs/5101651007",     date:"2026-04-18" },
+      { id:9,  company:"Together AI", title:"Senior Data Engineer",                                    link:"https://job-boards.greenhouse.io/togetherai/jobs/4737079007",     date:"2026-04-18" },
+      { id:8,  company:"Together AI", title:"Finance Analytics Engineer",                               link:"https://job-boards.greenhouse.io/togetherai/jobs/5108385007",     date:"2026-04-18" },
+    ];
+
+    /* ═══════════════════ REFRESH TIMESTAMP ═══════════════════ */
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:true });
+    const dateStr2 = now.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+    document.getElementById('nav-refresh-time').textContent = dateStr2 + ' · ' + timeStr;
+
+    /* ═══════════════════ BADGE LOGIC ═══════════════════ */
+    function getBadge(title) {
+      const t = title.toLowerCase();
+      if (t.includes('senior staff')) return { cls:'badge-elite', label:'SR. STAFF' };
+      if (t.includes('staff'))    return { cls:'badge-staff',  label:'STAFF' };
+      if (t.includes('principal')) return { cls:'badge-elite', label:'PRINCIPAL' };
+      if (t.includes('manager'))  return { cls:'badge-senior', label:'MANAGER' };
+      if (t.includes('senior') || t.includes('sr.')) return { cls:'badge-senior', label:'SENIOR' };
+      if (t.includes('ai '))      return { cls:'badge-new',    label:'AI ROLE' };
+      return null;
+    }
+
+    /* ═══════════════════ COMPANY GRID ═══════════════════ */
+    const companies = {};
+    JOBS.forEach(j => {
+      companies[j.company] = (companies[j.company] || 0) + 1;
+    });
+    const maxCount = Math.max(...Object.values(companies));
+
+    const grid = document.getElementById('company-grid');
+    Object.entries(companies).sort((a,b) => b[1]-a[1]).forEach(([co, cnt]) => {
+      const card = document.createElement('div');
+      card.className = 'company-card';
+      card.setAttribute('data-co', co);
+      card.onclick = () => filterByCompany(co, card);
+      card.innerHTML = `
+        <div class="co-name">${co.toUpperCase()}</div>
+        <div class="co-count">${cnt}<span class="unit"> ROLE${cnt>1?'S':''}</span></div>
+        <div class="co-label">OPEN POSITIONS</div>
+        <div class="co-bar"><div class="co-bar-fill" style="width:${Math.round(cnt/maxCount*100)}%"></div></div>
+      `;
+      grid.appendChild(card);
+    });
+
+    /* ═══════════════════ STAT: ELITE ═══════════════════ */
+    const eliteCount = JOBS.filter(j => {
+      const t = j.title.toLowerCase();
+      return t.includes('staff') || t.includes('principal') || t.includes('senior');
+    }).length;
+    document.getElementById('stat-elite').innerHTML = eliteCount + '<span class="unit">+</span>';
+
+    /* ═══════════════════ TABLE RENDER ═══════════════════ */
+    let activeFilter = 'all';
+    let activeCompany = null;
+    let searchQuery = '';
+
+    function renderTable() {
+      const tbody = document.getElementById('job-tbody');
+      const visible = JOBS.filter(j => {
+        const matchFilter = activeFilter === 'all' || j.title.toLowerCase().includes(activeFilter.toLowerCase());
+        const matchCo = !activeCompany || j.company === activeCompany;
+        const matchSearch = !searchQuery ||
+          j.company.toLowerCase().includes(searchQuery) ||
+          j.title.toLowerCase().includes(searchQuery);
+        return matchFilter && matchCo && matchSearch;
+      });
+
+      document.getElementById('filter-count').textContent =
+        `Showing ${visible.length} of ${JOBS.length}`;
+
+      tbody.innerHTML = visible.map(j => {
+        const badge = getBadge(j.title);
+        const badgeHtml = badge
+          ? `<span class="job-badge ${badge.cls}">${badge.label}</span>`
+          : '';
+        const dateStr = j.date.split('-').slice(1).join('/') + ' \'26';
+        return `
+          <tr class="job-row" onclick="window.open('${j.link}','_blank')">
+            <td class="job-id">#J${j.id}</td>
+            <td class="job-company">${j.company.toUpperCase()}</td>
+            <td class="job-title"><a href="${j.link}" target="_blank" onclick="event.stopPropagation()">${j.title}</a></td>
+            <td>${badgeHtml}</td>
+            <td class="job-date">${dateStr}</td>
+            <td><a class="job-action" href="${j.link}" target="_blank" onclick="event.stopPropagation()">VIEW →</a></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function setFilter(f, btn) {
+      activeFilter = f;
+      activeCompany = null;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.company-card').forEach(c => c.classList.remove('is-active'));
+      renderTable();
+    }
+
+    function filterByCompany(co, card) {
+      if (activeCompany === co) {
+        activeCompany = null;
+        card.classList.remove('is-active');
+      } else {
+        activeCompany = co;
+        document.querySelectorAll('.company-card').forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+        activeFilter = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('[data-filter="all"]').classList.add('active');
+      }
+      renderTable();
+    }
+
+    function doSearch(q) {
+      searchQuery = q.toLowerCase();
+      activeCompany = null;
+      document.querySelectorAll('.company-card').forEach(c => c.classList.remove('is-active'));
+      renderTable();
+    }
+
+    function copyBotCmd() {
+      navigator.clipboard.writeText('/scan').then(() => {
+        const btn = document.querySelector('.tg-btn-ghost');
+        btn.textContent = 'COPIED ✓';
+        setTimeout(() => btn.textContent = 'COPY /scan COMMAND', 2000);
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
