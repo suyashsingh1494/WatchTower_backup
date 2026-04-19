@@ -40,3 +40,12 @@ python3 fleet_orchestrator.py
 3. **Execution**: Run `fleet_orchestrator.py` to have the agents discuss and plan the implementation in your Telegram group.
 4. **Validation**: The QA agent will propose a test plan.
 5. **Approval**: You review the discussion and code, then mark tasks as "Done" in the Kanban board.
+
+## 📦 Deployment & Hosting
+
+For detailed instructions on how to:
+- Move this entire system to a secondary laptop.
+- Set up automated scraping and notifications via `cron`.
+- Host the UI on `suyashsingh.com/job-search` and `suyashsingh.com/intelligence-hub`.
+
+Please refer to [DEPLOYMENT.md](DEPLOYMENT.md).
