@@ -1,6 +1,8 @@
 .DS_Store
-.venv/
-__pycache__/
-logs/
-.env
-jobs.db
+team/.venv/
+**/__pycache__/
+team/logs/
+team/.env
+team/jobs.db
+team/interview_prep/prep_history.db
+requirements.txt
