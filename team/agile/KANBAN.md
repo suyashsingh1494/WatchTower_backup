@@ -1,11 +1,10 @@
-# Kanban Board
-
 ## 📋 To Do
-- [ ] **REQ-006**: Autonomous Resume Evaluator (Ollama matching)
-- [ ] **REQ-007**: Semantic Search for Intel Hub (Vector discovery)
-- [ ] **REQ-008**: Telegram CRM Commands (/applied tracking)
-- [ ] **REQ-009**: Automated Daily Content Yield (Add 1 per day)
-- [ ] **REQ-010**: Dynamic Dashboard Stats (Live DB injection)
+- [ ] **ARCH-001**: Modularize `fleet_orchestrator.py`
+- [ ] **OPS-001**: Implement structured `logging`
+- [ ] **OPS-002**: Add signal-based graceful shutdown
+- [ ] **SEC-002**: Implement input sanitization
+- [ ] **PERF-002**: Implement `requests.Session()` pooling
+- [ ] **OPS-003**: Add Ollama rate limiting (semaphore)
 
 ## 🚧 In Progress
 *None*
@@ -14,6 +13,20 @@
 *None*
 
 ## ✅ Done
+- [x] **REL-001**: Thread-safe `ContextManager` (Locking)
+- [x] **FEAT-001**: Enable Ashby targets in `run_all`
+- [x] **PERF-001**: Remove redundant wiki rebuilds
+- [x] **MAINT-001**: Remove orphaned `last_update_id` code
+- [x] **MAINT-002**: Fix bare `except` usage
+- [x] **DATA-001**: Add `discovered_at` to DB schema
+- [x] **DOC-003**: Update `ONBOARDING.md`
+- [x] **BUG-001**: `is_match()` return type consistency
+- [x] **BUG-002**: `system.md` persona creation
+- [x] **BUG-003**: Explicit routing in `handle_intel`/`pulse`
+- [x] **UX-001**: Remove double confirmation in `/add`
+- [x] **DOC-001**: Move `datetime` import to top
+- [x] **DOC-002**: Fix \"Fount\" typo in summary
+- [x] **SEC-001**: Secure `.env` permissions
 - [x] Create End-to-End System Design (Full Blueprint)
 - [x] Implement Dynamic Templating Engine (build_dashboards.py)
 - [x] Centralize Shared CSS (global.css)

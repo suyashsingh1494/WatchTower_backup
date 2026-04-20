@@ -21,9 +21,24 @@ class JobStorage:
                     company TEXT,
                     title TEXT,
                     link TEXT,
-                    notified_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    description_text TEXT,
+                    ats_score INTEGER,
+                    application_status TEXT DEFAULT 'discovered',
+                    applied_at TIMESTAMP,
+                    follow_up_date TIMESTAMP,
+                    discovered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    notified_at TIMESTAMP,
+                    is_notified INTEGER DEFAULT 0
                 )
             """)
+            try:
+                conn.execute("ALTER TABLE jobs ADD COLUMN description_text TEXT")
+                conn.execute("ALTER TABLE jobs ADD COLUMN ats_score INTEGER")
+                conn.execute("ALTER TABLE jobs ADD COLUMN application_status TEXT DEFAULT 'discovered'")
+                conn.execute("ALTER TABLE jobs ADD COLUMN applied_at TIMESTAMP")
+                conn.execute("ALTER TABLE jobs ADD COLUMN follow_up_date TIMESTAMP")
+            except sqlite3.OperationalError:
+                pass
 
     def _generate_hash(self, company, link):
         return hashlib.sha256(f"{company}:{link}".encode()).hexdigest()
@@ -50,6 +65,20 @@ class JobStorage:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.execute("SELECT company, title, link FROM jobs WHERE ref_id = ?", (ref_id,))
             return cursor.fetchone()
+
+    def get_unnotified_jobs(self):
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.execute("SELECT ref_id, company, title, link FROM jobs WHERE is_notified = 0")
+            return cursor.fetchall()
+
+    def mark_as_notified(self, ref_ids):
+        if not ref_ids: return
+        with sqlite3.connect(self.db_path) as conn:
+            placeholders = ",".join(["?"] * len(ref_ids))
+            conn.execute(
+                f"UPDATE jobs SET is_notified = 1, notified_at = CURRENT_TIMESTAMP WHERE ref_id IN ({placeholders})",
+                ref_ids
+            )
 
 if __name__ == "__main__":
     # Test

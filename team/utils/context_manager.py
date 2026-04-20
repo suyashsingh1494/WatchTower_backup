@@ -1,10 +1,12 @@
 import json
 import os
+import threading
 
 class ContextManager:
     def __init__(self, history_file="team/logs/chat_history.json", max_history=15):
         self.history_file = history_file
         self.max_history = max_history
+        self.lock = threading.Lock()
         self._init_history()
 
     def _init_history(self):
@@ -14,17 +16,22 @@ class ContextManager:
                 json.dump([], f)
 
     def add_message(self, sender, text):
-        history = self.get_history()
-        history.append({"sender": sender, "text": text})
-        
-        # Keep only the last N messages
-        if len(history) > self.max_history:
-            history = history[-self.max_history:]
+        with self.lock:
+            history = self.get_history_locked()
+            history.append({"sender": sender, "text": text})
             
-        with open(self.history_file, "w") as f:
-            json.dump(history, f, indent=2)
+            # Keep only the last N messages
+            if len(history) > self.max_history:
+                history = history[-self.max_history:]
+                
+            with open(self.history_file, "w") as f:
+                json.dump(history, f, indent=2)
 
     def get_history(self):
+        with self.lock:
+            return self.get_history_locked()
+
+    def get_history_locked(self):
         try:
             with open(self.history_file, "r") as f:
                 return json.load(f)

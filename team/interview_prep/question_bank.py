@@ -10,67 +10,97 @@ COMPANY_INTERVIEW_INTEL = {
         "rounds": "Technical Recruiter + 2x Coding + System Design + Research Discussion",
         "focus": ["Python", "Large-scale data pipelines", "ML infrastructure", "System design"],
         "style": "Collaborative, whiteboard-style. Emphasis on reasoning over speed.",
-        "glassdoor_tip": "Expect questions on designing data systems for training LLMs at scale."
+        "glassdoor_tip": "Expect questions on designing data systems for training LLMs at scale.",
+        "senior_comp": "$190k-230k | 15-20% | $450k/4yr RSU",
+        "staff_comp": "$240k-280k | 20-25% | $800k+/4yr RSU"
     },
     "openai": {
         "rounds": "Recruiter Screen + 2x Coding + System Design + Culture",
         "focus": ["Python", "Distributed systems", "DataOps", "SQL at scale"],
         "style": "Fast-paced. LeetCode medium to hard. Strong focus on ML infra.",
-        "glassdoor_tip": "Be ready to discuss trade-offs in real-time vs batch processing for ML features."
+        "glassdoor_tip": "Be ready to discuss trade-offs in real-time vs batch processing for ML features.",
+        "senior_comp": "$200k-250k | 20% | $500k/4yr RSU",
+        "staff_comp": "$260k-310k | 25% | $1M+/4yr RSU"
     },
     "stripe": {
         "rounds": "Phone Screen + 4x Technical (Coding + System Design) + Bar Raiser",
         "focus": ["Distributed systems", "Data reliability", "Python", "Scala"],
         "style": "Rigorous. Bar Raiser round is deliberately harder. Focus on impact and ownership.",
-        "glassdoor_tip": "Stripe asks a lot about data consistency, idempotency, and payment systems."
+        "glassdoor_tip": "Stripe asks a lot about data consistency, idempotency, and payment systems.",
+        "senior_comp": "$185k-225k | 15% | $400k/4yr RSU",
+        "staff_comp": "$230k-275k | 20% | $750k/4yr RSU"
     },
     "airbnb": {
         "rounds": "Recruiter + 2x Coding + System Design + cross-functional",
         "focus": ["SQL (heavy)", "Python", "Spark", "Experiment design / A/B testing"],
         "style": "SQL and metrics are heavily emphasized even for data engineers.",
-        "glassdoor_tip": "Expect a complex multi-table SQL query to compute business metrics from scratch."
+        "glassdoor_tip": "Expect a complex multi-table SQL query to compute business metrics from scratch.",
+        "senior_comp": "$175k-215k | 15% | $350k/4yr RSU",
+        "staff_comp": "$220k-260k | 20% | $600k/4yr RSU"
     },
     "databricks": {
         "rounds": "Phone Screen + Take-home + 3x Virtual Technical Rounds",
         "focus": ["Spark internals", "Delta Lake", "Python", "Distributed query optimization"],
         "style": "Deep technical. Be prepared to discuss Spark and Delta Lake architecture.",
-        "glassdoor_tip": "They will probe deeply on Spark optimization — DAG, shuffles, partitioning."
+        "glassdoor_tip": "They will probe deeply on Spark optimization — DAG, shuffles, partitioning.",
+        "senior_comp": "$190k-230k | 15% | $450k/4yr RSU",
+        "staff_comp": "$240k-280k | 20% | $900k/4yr RSU"
     },
     "cloudflare": {
         "rounds": "Recruiter + Technical Phone + 2x Technical Onsite + Hiring Manager",
         "focus": ["Systems programming", "Data pipelines at global scale", "Golang/Python", "ClickHouse"],
         "style": "Network and systems focus. Unique stack — be familiar with ClickHouse.",
-        "glassdoor_tip": "Questions often involve designing analytics systems for millions of requests per second."
+        "glassdoor_tip": "Questions often involve designing analytics systems for millions of requests per second.",
+        "senior_comp": "$180k-220k | 15% | $350k/4yr RSU",
+        "staff_comp": "$230k-270k | 20% | $700k/4yr RSU"
     },
     "coinbase": {
         "rounds": "Recruiter + 2x Coding + System Design + Manager Round",
         "focus": ["SQL", "Python", "Blockchain data concepts", "Real-time streaming"],
         "style": "Mix of LeetCode and domain-specific. Crypto/fintech context helps.",
-        "glassdoor_tip": "Understand how blockchain transaction data differs from traditional OLTP."
+        "glassdoor_tip": "Understand how blockchain transaction data differs from traditional OLTP.",
+        "senior_comp": "$170k-210k | 15% | $300k/4yr RSU",
+        "staff_comp": "$220k-260k | 20% | $550k/4yr RSU"
     },
     "default": {
         "rounds": "Recruiter Screen → Technical Phone → Onsite (Coding + System Design) → Final",
         "focus": ["Python", "SQL", "Distributed Systems", "Data Modeling"],
         "style": "Standard Big Tech loop. Focus on communication and problem-solving approach.",
-        "glassdoor_tip": "Always clarify requirements before coding. Walk through examples first."
+        "glassdoor_tip": "Always clarify requirements before coding. Walk through examples first.",
+        "senior_comp": "$170k-210k | 15% | $300k/4yr RSU",
+        "staff_comp": "$220k-260k | 20% | $550k/4yr RSU"
     },
     "snowflake": {
         "rounds": "Recruiter + Technical Phone + 3x onsite (SQL, SD, Behavioral)",
         "focus": ["Advanced SQL", "Snowflake architecture", "Data modeling", "dbt"],
         "style": "Heavy SQL — go beyond syntax into query optimization and EXPLAIN plans.",
-        "glassdoor_tip": "Know Snowflake micro-partitioning, clustering keys, and virtual warehouse tiers deeply."
+        "glassdoor_tip": "Know Snowflake micro-partitioning, clustering keys, and virtual warehouse tiers deeply.",
+        "senior_comp": "$200k-240k | 15-20% | $450k/4yr RSU",
+        "staff_comp": "$250k-300k | 20-25% | $850k/4yr RSU"
     },
     "confluent": {
         "rounds": "Recruiter + Technical Phone + 3x Technical Onsite",
         "focus": ["Kafka internals", "Stream processing", "Event-driven architecture", "Java/Python"],
         "style": "Kafka is their product — depth matters more than breadth here.",
-        "glassdoor_tip": "Expect deep Kafka questions: exactly-once semantics, ISR, consumer group rebalancing."
+        "glassdoor_tip": "Expect deep Kafka questions: exactly-once semantics, ISR, consumer group rebalancing.",
+        "senior_comp": "$190k-230k | 15% | $400k/4yr RSU",
+        "staff_comp": "$240k-290k | 20% | $750k+/4yr RSU"
     },
     "palantir": {
         "rounds": "Recruiter + Decomp Session + 2x Coding + Hiring Manager",
         "focus": ["Problem decomposition", "Data modeling", "Python", "LeetCode medium"],
         "style": "Unique 'Decomp' round: break a vague business problem into an engineering solution.",
-        "glassdoor_tip": "The Decomp is the differentiator — practice framing messy problems into data models."
+        "glassdoor_tip": "The Decomp is the differentiator — practice framing messy problems into data models.",
+        "senior_comp": "$180k-220k | 20% | $400k/4yr Equity",
+        "staff_comp": "$230k-280k | 25% | $800k+/4yr Equity"
+    },
+    "janestreet": {
+        "rounds": "The famous 'Probability & Logic' screen + 3x Coding (O'Caml/Python) + System Architecture",
+        "focus": ["Low-latency systems", "Probability", "Algorithms", "Concurrency"],
+        "style": "Exceedingly high bar. Focus on mathematical correctness and systems fundamentals.",
+        "glassdoor_tip": "They don't care if you know a specific framework; they care if you can think in first principles.",
+        "senior_comp": "$300k-400k | $200k+ Cash Bonus | No RSU (Cash-heavy)",
+        "staff_comp": "$450k-600k+ | $400k+ Cash Bonus | High Performance Incentives"
     }
 }
 

@@ -36,9 +36,12 @@ pip install -r requirements.txt
 Copy the template and fill in your Telegram credentials:
 ```bash
 cp team/.env.example team/.env
-# Edit team/.env and add:
-# TELEGRAM_BOT_TOKEN="your_bot_token"
-# TELEGRAM_CHAT_ID="your_chat_id"
+# Edit team/.env and add your dual-bot credentials:
+# DEV_BOT_TOKEN="your_token"
+# DEV_CHAT_ID="your_group_or_private_id"
+# UPDATES_BOT_TOKEN="your_updates_token"
+# UPDATES_CHAT_ID="your_alerts_chat_id"
+# OLLAMA_MODEL="llama3:8b"
 ```
 
 ---
@@ -51,31 +54,23 @@ The Agent Fleet uses a local LLM for technical prep and job matching.
    ```bash
    ollama pull llama3:8b
    ```
-3. Test connectivity by running the fleet (optional):
-   ```bash
-   python3 team/fleet_orchestrator.py
-   ```
 
 ---
 
-## 4. Scheduling Automation (Cron)
+## 4. Run the Fleet
 
-To keep the system autonomous 24/7, set up a `cron` task to handle scraping and daily drills.
-
-1. Open your crontab editor:
-   ```bash
-   crontab -e
-   ```
-2. Add the following lines (Adjust `/YOUR/PATH/TO/` to match your actual folder location):
+The `fleet_orchestrator.py` now handles both Telegram pooling and scheduled internal tasks (like crawling and daily pulses). You no longer need `cron`.
+Run it in a persist terminal session (like `tmux` or `screen`):
 
 ```bash
-# [PROJECT ROOT]: /YOUR/PATH/TO/Job Search Assistant
+cd "Job Search Assistant"
+source team/.venv/bin/activate
+python3 team/fleet_orchestrator.py
+```
 
-# 1. Run Job Crawler every 6 hours
-0 */6 * * * cd "/YOUR/PATH/TO/Job Search Assistant" && team/.venv/bin/python team/watchtower/crawler.py >> team/logs/cron.log 2>&1
-
-# 2. Run Daily Interview Prep at 9:00 AM
-0 9 * * * cd "/YOUR/PATH/TO/Job Search Assistant" && team/.venv/bin/python team/interview_prep/send_daily.py >> team/logs/cron.log 2>&1
+Optional: To serve the live Wiki dashboard to your mobile device, open another terminal:
+```bash
+python3 team/serve_fleet.py
 ```
 
 ---

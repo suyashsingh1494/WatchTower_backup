@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Full — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/SYSTEM_DESIGN_FULL.html">System Design Full</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+<a href="../pages/INTERVIEW_TRENDS.html">Interview Trends</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>🏗️ System Design: End-to-End Command Center</h1>
+<p><strong>Version</strong>: 1.0 (Operational)<br />
+<strong>Project</strong>: Job Search Command Center (Watchtower)<br />
+<strong>Architect</strong>: Agent Fleet &amp; Antigravity  </p>
+<h2>1. Requirements</h2>
+<h3>Functional Requirements</h3>
+<ul>
+<li><strong>FR1 (Ingestion)</strong>: Crawl 50+ company career boards every 6 hours (Greenhouse, Lever, Ashby).</li>
+<li><strong>FR2 (Persistence)</strong>: Stoic historical record of all job postings to avoid notification fatigue.</li>
+<li><strong>FR3 (Intelligence)</strong>: Curate and dispatch daily Data Engineering interview drills at 9:00 AM.</li>
+<li><strong>FR4 (Evaluation)</strong>: (Planned) Match job descriptions against user resume using local Ollama fleet.</li>
+<li><strong>FR5 (Visualization)</strong>: Render a high-fidelity, dark-mode dashboard for job tracking and interview preparation.</li>
+<li><strong>FR6 (Orchestration)</strong>: Command-and-control via Telegram bot with multi-agent personas.</li>
+</ul>
+<h3>Non-Functional Requirements</h3>
+<ul>
+<li><strong>NFR1 (Privacy)</strong>: Local-first architecture. All PII (Resume, Cookies, Chat History) stays on user hardware.</li>
+<li><strong>NFR2 (Latency)</strong>: Static site dashboards for &lt;50ms page loads on mobile/desktop.</li>
+<li><strong>NFR3 (Resilience)</strong>: Retries and exponential backoff for Telegram and Crawler requests.</li>
+<li><strong>NFR4 (Extensibility)</strong>: Decoupled design allows adding new ATS scrapers or agents without downtime.</li>
+</ul>
+<hr />
+<h2>2. High-Level Architecture</h2>
+<pre><code class="language-mermaid">graph TD
+    subgraph &quot;External World&quot;
+        G[Greenhouse/Lever APIs]
+        T[Telegram API]
+        GP[GitHub Pages]
+    end
+
+    subgraph &quot;Local Fleet Command&quot;
+        FO[Fleet Orchestrator]
+        CW[Watchtower Crawler]
+        PE[Prep Engine]
+        OL[Ollama Llama3]
+        BD[Dashboard Builder]
+    end
+
+    subgraph &quot;Persistence&quot;
+        DB1[(jobs.db)]
+        DB2[(prep_history.db)]
+        KB[question_bank.py]
+    end
+
+    %% Ingestion Flow
+    G --&gt; CW
+    CW --&gt; DB1
+
+    %% Orchestration Flow
+    FO &lt;--&gt; T
+    FO --&gt; CW
+    FO --&gt; OL
+    FO --&gt; PE
+
+    %% Intelligence Flow
+    PE --&gt; DB2
+    PE --&gt; KB
+
+    %% UI Flow
+    DB1 &amp; KB --&gt; BD
+    BD --&gt; GP
+</code></pre>
+<hr />
+<h2>3. Component Deep Dive</h2>
+<h3>3.1 Fleet Orchestrator (<code>fleet_orchestrator.py</code>)</h3>
+<p>the system's "Brain." It manages state, routes commands from Telegram (e.g., <code>/crawl</code>, <code>/prep</code>), and manages the multi-agent persona context.
+- <strong>Communication</strong>: Polling-based Telegram interaction.
+- <strong>Intelligence</strong>: Bridges local LLM (Ollama) to user requests for technical guidance.</p>
+<h3>3.2 Watchtower Engine (<code>crawler.py</code>)</h3>
+<p>A specialized ingestion layer that converts unstructured career boards into structured data.
+- <strong>Logic</strong>: Async requests to ATS public APIs.
+- <strong>Filtering</strong>: Semantic keyword matching to filter for Senior/Staff Data Engineering roles.
+- <strong>Deduplication</strong>: Hash-based tracking (<code>SHA256</code>) of company + link.</p>
+<h3>3.3 Intelligence Engine (<code>prep_engine.py</code> &amp; <code>build_dashboards.py</code>)</h3>
+<p>Manages the user's technical preparation timeline.
+- <strong>Scheduler</strong>: Triggers daily drills via background thread.
+- <strong>Templating</strong>: Uses a custom Python engine to convert <code>question_bank.py</code> into high-performance HTML/CSS for the dashboard.</p>
+<hr />
+<h2>4. Data Model Design</h2>
+<h3>Table: <code>jobs</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>INTEGER</td>
+<td>Primary Key</td>
+</tr>
+<tr>
+<td><code>company</code></td>
+<td>TEXT</td>
+<td>Company handle (e.g., 'openai')</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>TEXT</td>
+<td>Job Title</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>TEXT</td>
+<td>Direct link to ATS</td>
+</tr>
+<tr>
+<td><code>hash</code></td>
+<td>TEXT</td>
+<td>SHA256 unique ID</td>
+</tr>
+<tr>
+<td><code>notified</code></td>
+<td>BOOLEAN</td>
+<td>Notification state</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>TIMESTAMP</td>
+<td>Ingestion time</td>
+</tr>
+</tbody>
+</table>
+<h3>Table: <code>prep_history</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>TEXT</td>
+<td>Identifier</td>
+</tr>
+<tr>
+<td><code>question_id</code></td>
+<td>TEXT</td>
+<td>Reference to bank ID</td>
+</tr>
+<tr>
+<td><code>topic</code></td>
+<td>TEXT</td>
+<td>Category (DSA, SQL, SD)</td>
+</tr>
+<tr>
+<td><code>sent_at</code></td>
+<td>TIMESTAMP</td>
+<td>Timestamp</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Deployment &amp; Automation</h2>
+<h3>Hosting Strategy</h3>
+<ul>
+<li><strong>Backend Host</strong>: Secondary laptop running 24/7 (Local Cron/Python).</li>
+<li><strong>Frontend Host</strong>: GitHub Pages (Static hosting on <code>suyashsingh.com/*</code>).</li>
+<li><strong>Tunneling</strong>: Telegram acts as the secure tunnel to the local machine, removing the need for <code>ngrok</code> or open ports.</li>
+</ul>
+<h3>Automation Schedule</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Frequency</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job Crawling</td>
+<td>6 Hours</td>
+<td>Cron / Local Thread</td>
+</tr>
+<tr>
+<td>Daily Drills</td>
+<td>Daily (9am)</td>
+<td>Local Thread</td>
+</tr>
+<tr>
+<td>UI Build</td>
+<td>Post-Crawl</td>
+<td><code>build_dashboards.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Trade-off Analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Pro</th>
+<th>Con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQLite</strong></td>
+<td>Zero config, single-file, highly portable.</td>
+<td>Limited concurrent writes (not an issue for 1 user).</td>
+</tr>
+<tr>
+<td><strong>Static HTML</strong></td>
+<td>Native performance, easy for mobile, free hosting.</td>
+<td>No real-time data without a rebuild.</td>
+</tr>
+<tr>
+<td><strong>Local LLM</strong></td>
+<td>100% Privacy, zero cost per token, offline capable.</td>
+<td>Requires dedicated hardware (VRAM).</td>
+</tr>
+<tr>
+<td><strong>Telegram UI</strong></td>
+<td>Instant notifications, no custom app needed, built-in security.</td>
+<td>Limited UI flexibility compared to React.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Future Scaling Considerations</h2>
+<ol>
+<li><strong>Vector Storage</strong>: As the Intelligence Hub passes 1,000 questions, we will migrate to <strong>ChromaDB</strong> for semantic search.</li>
+<li><strong>Horizontal Crawling</strong>: If rate limits hit, we will move to a proxy-rotated fleet of scrapers.</li>
+<li><strong>Headless Browser</strong>: To support Workday/Oracle boards, we will implement <strong>Playwright</strong> integration.</li>
+</ol>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

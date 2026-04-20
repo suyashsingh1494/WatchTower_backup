@@ -21,9 +21,9 @@ load_dotenv()
 
 
 class PrepEngine:
-    def __init__(self):
-        self.bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
-        self.chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    def __init__(self, bot_token=None, chat_id=None):
+        self.bot_token = bot_token or os.getenv("DEV_BOT_TOKEN")
+        self.chat_id = chat_id or os.getenv("DEV_CHAT_ID")
         base_dir = os.path.dirname(os.path.abspath(__file__))
         self.db_path = os.path.join(base_dir, "prep_history.db")
         self._init_db()
@@ -182,7 +182,10 @@ class PrepEngine:
             f"*Rounds*: {intel['rounds']}\n"
             f"*Key Topics*: {', '.join(intel['focus'])}\n"
             f"*Style*: _{intel['style']}_\n"
-            f"💬 *Field Intel*: _{intel['glassdoor_tip']}_"
+            f"💬 *Field Intel*: _{intel['glassdoor_tip']}_\n"
+            f"\n💰 *ESTIMATED TOTAL COMP*\n"
+            f"• *Senior (L5/E5)*: {intel.get('senior_comp', 'N/A')}\n"
+            f"• *Staff (L6/E6)*: {intel.get('staff_comp', 'N/A')}"
         )
 
     def get_stats(self):

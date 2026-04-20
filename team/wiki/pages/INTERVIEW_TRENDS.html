@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Trends — Fleet Command Wiki</title>
+    <link rel="stylesheet" href="../wiki_theme.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Fleet Command</h1>
+        <h2>Team Personas</h2>
+        <a href="../pages/qa.html">Qa</a>
+<a href="../pages/backend.html">Backend</a>
+<a href="../pages/erick.html">Erick</a>
+<a href="../pages/frontend.html">Frontend</a>
+<a href="../pages/pm.html">Pm</a>
+        <h2>Project Management</h2>
+        <a href="../pages/SYSTEM_DESIGN_WATCHTOWER.html">System Design Watchtower</a>
+<a href="../pages/ADR-001_Watchtower_Architecture.html">Adr-001 Watchtower Architecture</a>
+<a href="../pages/KANBAN.html">Kanban</a>
+<a href="../pages/PROJECT_WATCHTOWER.html">Project Watchtower</a>
+<a href="../pages/SYSTEM_DESIGN_FULL.html">System Design Full</a>
+<a href="../pages/REQUIREMENTS_MONITOR.html">Requirements Monitor</a>
+<a href="../pages/BACKLOG.html">Backlog</a>
+<a href="../pages/INTERVIEW_TRENDS.html">Interview Trends</a>
+        <h2>Documentation</h2>
+        <a href="../index.html">Home</a>
+        <div style="margin-top: 2rem;">
+            <a href="../../watchtower_dashboard.html" style="color: var(--accent);">📊 System Dashboard</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="content">
+            <h1>📊 Data Engineering Interview Trends Report</h1>
+<h1>Companies: Top AI &amp; High-Compensation Tech — 2025/2026</h1>
+<h1>Position: Data Engineer / Analytics Engineer / Senior Data Engineer</h1>
+<hr />
+<h2>📌 Executive Summary</h2>
+<p>Based on field intelligence, Glassdoor reports, and Blind discussions from 2024–2026, the following trends define what top companies are asking <strong>Data Engineering</strong> candidates:</p>
+<blockquote>
+<p><strong>The paradigm has shifted from "Can you code?" to "Do you understand why this breaks at scale?"</strong></p>
+</blockquote>
+<p>The three most universal evaluation axes are:
+1. <strong>Depth over breadth</strong> — mastery of one concept stack beats shallow knowledge of ten tools.
+2. <strong>Business impact articulation</strong> — you must connect every technical choice to an outcome (latency, cost, reliability).
+3. <strong>System Design</strong> — for Senior/Staff roles, this is the primary filtering mechanism. It is not optional.</p>
+<hr />
+<h2>🏢 Company-by-Company Interview Profiles</h2>
+<hr />
+<h3>🤖 Anthropic</h3>
+<p><strong>Seniority Target</strong>: Mid–Staff | <strong>Interview Length</strong>: ~4 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding (Python)</td>
+<td>★★★★☆</td>
+<td>Algorithm design, not just syntax. LeetCode Med–Hard.</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★★</td>
+<td>ML infrastructure, data pipelines for LLM training at exabyte scale</td>
+</tr>
+<tr>
+<td>Research/Culture</td>
+<td>★★★★☆</td>
+<td>AI safety reasoning, ethical data handling</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>★★☆☆☆</td>
+<td>Minimal — but expect it in a take-home</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends (reported on Glassdoor/Blind)</strong>:
+- <em>"Design a data pipeline to ingest and preprocess 10TB of training data daily for an LLM. How do you handle schema evolution?"</em>
+- <em>"How would you detect and handle data drift in a real-time feature store?"</em>
+- <em>"What is your approach to building a lineage system for an ML training pipeline?"</em></p>
+<p><strong>What to Emphasize</strong>: ML infrastructure fluency. Know MLflow, Feast, Delta Lake. Know WHY not just how.</p>
+<hr />
+<h3>🔓 OpenAI</h3>
+<p><strong>Seniority Target</strong>: Mid–Senior | <strong>Interview Length</strong>: ~3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding (Python)</td>
+<td>★★★★★</td>
+<td>LeetCode Med–Hard. Graph, DP, and heap problems are common</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★★</td>
+<td>Real-time feature serving, batch pipelines for training data</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>★★★☆☆</td>
+<td>Window functions, optimization</td>
+</tr>
+<tr>
+<td>DataOps/MLOps</td>
+<td>★★★★☆</td>
+<td>CI/CD for pipelines, data versioning</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"Design a system that can re-run ML training pipelines idempotently after a crash."</em>
+- <em>"Given a 1B row dataset updated every hour, how do you serve features with &lt;5ms latency?"</em>
+- <em>"How would you version and A/B test ML datasets the same way engineers A/B test code?"</em></p>
+<p><strong>What to Emphasize</strong>: Reliability engineering mindset. Idempotency, exactly-once semantics, data versioning.</p>
+<hr />
+<h3>💳 Stripe</h3>
+<p><strong>Seniority Target</strong>: Senior–Staff | <strong>Interview Length</strong>: ~4 weeks (incl. Bar Raiser)</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding</td>
+<td>★★★★★</td>
+<td>LeetCode Hard. Distributed algorithms.</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★★</td>
+<td>Payment data consistency, idempotency, schema evolution</td>
+</tr>
+<tr>
+<td>Data Reliability</td>
+<td>★★★★★</td>
+<td>SLA guarantees, pipeline observability</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>★★★★☆</td>
+<td>"Tell me a time you built something that scaled unexpectedly"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends (heavily reported)</strong>:
+- <em>"Design a ledger system for Stripe's payment data. How do you ensure exactly-once processing?"</em>
+- <em>"Write a SQL query to detect duplicate transactions within a 5-minute window across millions of records."</em>
+- <em>"How would you build a pipeline that guarantees no financial data is lost during a data center failure?"</em></p>
+<p><strong>What to Emphasize</strong>: <strong>Idempotency is the #1 keyword at Stripe.</strong> Know CDC (Change Data Capture), ACID transactions, and 2PC.</p>
+<hr />
+<h3>🏠 Airbnb</h3>
+<p><strong>Seniority Target</strong>: Mid–Senior | <strong>Interview Length</strong>: ~3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL</td>
+<td>★★★★★</td>
+<td>Arguably the most SQL-heavy DE interview in Big Tech</td>
+</tr>
+<tr>
+<td>Experiment Design</td>
+<td>★★★★☆</td>
+<td>A/B testing, statistical significance, metric sensitivity</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>★★★★☆</td>
+<td>Pipeline optimization, Spark tuning</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★☆</td>
+<td>Analytics platforms, experiment frameworks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends (most reported company on Glassdoor for DE)</strong>:
+- <em>"Given a bookings table and a listings table, write a SQL query to find the top 10 hosts by revenue in each city for the last 30 days, excluding cancelled bookings."</em>
+- <em>"Detect seasonality anomalies in booking data using only SQL."</em>
+- <em>"Design Airbnb's experiment (A/B test) metrics platform — how do you ensure metrics are computed correctly for 100M+ users?"</em></p>
+<p><strong>What to Emphasize</strong>: Multi-step SQL with window functions. Know <code>RANK</code>, <code>NTILE</code>, <code>LAG/LEAD</code>, <code>PERCENTILE_CONT</code>. Practice writing from scratch without IDE hints.</p>
+<hr />
+<h3>⚡ Databricks</h3>
+<p><strong>Seniority Target</strong>: Senior–Staff | <strong>Interview Length</strong>: 3–4 weeks + take-home</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spark Internals</td>
+<td>★★★★★</td>
+<td><strong>Deepest Spark interview in the industry</strong></td>
+</tr>
+<tr>
+<td>Delta Lake / Lakehouse</td>
+<td>★★★★★</td>
+<td>ACID on lakes, Z-ordering, optimize commands</td>
+</tr>
+<tr>
+<td>Coding (Python/Scala)</td>
+<td>★★★★☆</td>
+<td>LeetCode Med + custom Spark scenarios</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★☆</td>
+<td>Lakehouse architecture, query optimization</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"Explain the difference between Spark's narrow and wide transformations. When does a shuffle occur and how do you minimize it?"</em>
+- <em>"A Spark job runs in 2 hours but should run in 15 minutes. Walk me through your debugging approach."</em>
+- <em>"How does Delta Lake implement ACID transactions without locking? Explain the transaction log."</em>
+- <em>"What is Adaptive Query Execution (AQE) and how does it help with data skew?"</em></p>
+<p><strong>What to Emphasize</strong>: Spark DAG, shuffle partitions, broadcast joins, AQE, speculation. Know Delta's <code>_delta_log</code> transaction log mechanism.</p>
+<hr />
+<h3>❄️ Snowflake</h3>
+<p><strong>Seniority Target</strong>: Senior | <strong>Interview Length</strong>: 3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL (Advanced)</td>
+<td>★★★★★</td>
+<td>Query optimization, EXPLAIN plans</td>
+</tr>
+<tr>
+<td>Data Warehousing</td>
+<td>★★★★★</td>
+<td>Snowflake architecture (virtual warehouses, micro-partitions)</td>
+</tr>
+<tr>
+<td>Data Governance</td>
+<td>★★★★☆</td>
+<td>Column-level security, data sharing, row access policies</td>
+</tr>
+<tr>
+<td>Python/dbt</td>
+<td>★★★☆☆</td>
+<td>dbt model design, Snowpark</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"How does Snowflake's micro-partitioning differ from traditional partitioning and how does it affect query pruning?"</em>
+- <em>"Design a multi-tenant data sharing architecture with row-level security."</em>
+- <em>"Write a query to compute a 30-day rolling average, grouped by region, with a 3-day minimum data point requirement."</em></p>
+<p><strong>What to Emphasize</strong>: Know Snowflake architecture specifically — micro-partitions, clustering keys, query caching layers. Generic SQL knowledge is not enough.</p>
+<hr />
+<h3>☁️ Cloudflare</h3>
+<p><strong>Seniority Target</strong>: Senior | <strong>Interview Length</strong>: 3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Systems Design</td>
+<td>★★★★★</td>
+<td>Global-scale analytics, network-aware data routing</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td>★★★★☆</td>
+<td>Columnar storage, time-series analytics at massive scale</td>
+</tr>
+<tr>
+<td>Data Pipelines</td>
+<td>★★★★☆</td>
+<td>High-throughput Kafka→ClickHouse pipelines</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>★★★★☆</td>
+<td>Python + Go</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"Design a system to analyze 50 billion DNS queries per day with &lt;1 second query latency."</em>
+- <em>"How would you handle time-series data compaction and downsampling at petabyte scale?"</em>
+- <em>"Explain ClickHouse's MergeTree engine and when you would choose it over Parquet+Spark."</em></p>
+<p><strong>What to Emphasize</strong>: Unique stack — familiarize yourself with ClickHouse before Cloudflare interviews. Most candidates don't.</p>
+<hr />
+<h3>🟡 Coinbase</h3>
+<p><strong>Seniority Target</strong>: Mid–Senior | <strong>Interview Length</strong>: 2–3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL</td>
+<td>★★★★★</td>
+<td>Blockchain-aware analytics</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>★★★★☆</td>
+<td>Real-time transaction monitoring</td>
+</tr>
+<tr>
+<td>Coding (Python)</td>
+<td>★★★★☆</td>
+<td>LeetCode medium</td>
+</tr>
+<tr>
+<td>Domain Knowledge</td>
+<td>★★★☆☆</td>
+<td>Basic blockchain data structures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"Write a SQL query to identify wallets that sent funds to an exchange within 10 minutes of receiving them (potential wash trading)."</em>
+- <em>"Design a real-time pipeline to detect whale movements (&gt;$1M transactions) and alert traders within 500ms."</em>
+- <em>"Explain the difference between UTXO and account-based models for blockchain data storage."</em></p>
+<p><strong>What to Emphasize</strong>: Cryptocurrency and DeFi domain knowledge gives a competitive edge. Know Ethereum's gas model and how on-chain data is structured.</p>
+<hr />
+<h3>🟠 Palantir</h3>
+<p><strong>Seniority Target</strong>: Mid–Staff | <strong>Interview Length</strong>: 3–4 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem Decomposition</td>
+<td>★★★★★</td>
+<td>"Decomp" session — break a vague problem into a solution</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>★★★★☆</td>
+<td>LeetCode med + custom Palantir scenarios</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★☆</td>
+<td>Ontology-based data models</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>★★★★☆</td>
+<td>Ownership and proactivity are heavily weighted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"You are given messy healthcare data from 50 different hospital systems. Design a pipeline to normalize, deduplicate, and serve it to analysts in real time."</em>
+- <em>"The Decomp: 'We need to reduce operational costs in a logistics chain by 20%. Break this into a data engineering problem and design a solution.'"</em></p>
+<p><strong>What to Emphasize</strong>: Palantir values <strong>problem framing</strong> as much as coding. Practice breaking ambiguous business problems into technical requirements.</p>
+<hr />
+<h3>🟣 Confluent</h3>
+<p><strong>Seniority Target</strong>: Senior | <strong>Interview Length</strong>: 3 weeks</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Weight</th>
+<th>Key Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kafka Internals</td>
+<td>★★★★★</td>
+<td>Kafka is their product — go deep</td>
+</tr>
+<tr>
+<td>Streaming Design</td>
+<td>★★★★★</td>
+<td>Kafka Streams, ksqlDB, consumer group rebalancing</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>★★★★☆</td>
+<td>Python + Java</td>
+</tr>
+<tr>
+<td>System Design</td>
+<td>★★★★☆</td>
+<td>Event-driven architectures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question Trends</strong>:
+- <em>"Explain Kafka's exactly-once semantics. How does it differ from at-least-once?"</em>
+- <em>"Design a multi-region Kafka topology for a fintech company with zero RPO."</em>
+- <em>"How would you handle consumer lag that grows over time despite increasing consumer instances?"</em></p>
+<p><strong>What to Emphasize</strong>: Go deep on Kafka internals — consumer group rebalancing, partition assignment strategies, ISR (In-Sync Replicas).</p>
+<hr />
+<h2>📊 Cross-Company Topic Frequency Analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Airbnb</th>
+<th>Stripe</th>
+<th>Databricks</th>
+<th>Anthropic</th>
+<th>OpenAI</th>
+<th>Snowflake</th>
+<th>Cloudflare</th>
+<th>SCORE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL Window Functions</strong></td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>★★☆☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+<td>★★☆☆☆</td>
+<td><strong>9/10</strong></td>
+</tr>
+<tr>
+<td><strong>Spark Internals</strong></td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td>★★☆☆☆</td>
+<td>★★☆☆☆</td>
+<td><strong>8/10</strong></td>
+</tr>
+<tr>
+<td><strong>Streaming (Kafka/Flink)</strong></td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★☆☆☆</td>
+<td>★★★★☆</td>
+<td><strong>7/10</strong></td>
+</tr>
+<tr>
+<td><strong>System Design</strong></td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td><strong>10/10</strong></td>
+</tr>
+<tr>
+<td><strong>Data Modeling</strong></td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+<td><strong>8/10</strong></td>
+</tr>
+<tr>
+<td><strong>Pipeline Reliability</strong></td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+<td>★★★☆☆</td>
+<td><strong>9/10</strong></td>
+</tr>
+<tr>
+<td><strong>LeetCode DSA</strong></td>
+<td>★★★☆☆</td>
+<td>★★★★★</td>
+<td>★★★★☆</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★☆☆</td>
+<td>★★★★☆</td>
+<td><strong>8/10</strong></td>
+</tr>
+<tr>
+<td><strong>ML Infrastructure</strong></td>
+<td>★★☆☆☆</td>
+<td>★★☆☆☆</td>
+<td>★★★★☆</td>
+<td>★★★★★</td>
+<td>★★★★★</td>
+<td>★★☆☆☆</td>
+<td>★★☆☆☆</td>
+<td><strong>6/10</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>🏆 The "Universal Fundamentals" (must-know for ANY of these companies):</h3>
+<ol>
+<li><strong>SQL Window Functions</strong> — <code>ROW_NUMBER</code>, <code>RANK</code>, <code>LAG/LEAD</code>, <code>SUM OVER</code>, <code>PARTITION BY</code></li>
+<li><strong>System Design</strong> — Every company does it. Start with requirements, estimate scale, then architecture.</li>
+<li><strong>Pipeline Reliability</strong> — Idempotency, at-least-once vs exactly-once, retries, dead-letter queues.</li>
+<li><strong>Python proficiency</strong> — LeetCode medium to hard. Focus on hash maps, heaps, and graphs.</li>
+</ol>
+<hr />
+<h2>🗓 Suggested 8-Week Preparation Roadmap</h2>
+<h3>Weeks 1–2: Foundation Reset</h3>
+<ul>
+<li>[ ] Complete 30 LeetCode medium problems (arrays, hash maps, binary search)</li>
+<li>[ ] Review SQL window functions — write 10 complex queries from scratch</li>
+<li>[ ] Read "Designing Data-Intensive Applications" Part I (reliability, scalability)</li>
+</ul>
+<h3>Weeks 3–4: Spark Deep Dive</h3>
+<ul>
+<li>[ ] Understand Spark DAG, lazy evaluation, and wide vs narrow transformations</li>
+<li>[ ] Practice Spark optimization: broadcast joins, repartition vs coalesce, AQE</li>
+<li>[ ] Set up a local Spark environment and run a Spark job end-to-end</li>
+</ul>
+<h3>Weeks 5–6: Streaming &amp; System Design</h3>
+<ul>
+<li>[ ] Learn Kafka internals: partitions, offsets, consumer groups, exactly-once</li>
+<li>[ ] Practice 5 system design problems from this document using a timer (45 min each)</li>
+<li>[ ] Study Delta Lake transaction log internals</li>
+</ul>
+<h3>Weeks 7–8: Company-Specific &amp; Mock Interviews</h3>
+<ul>
+<li>[ ] Target your top 3 companies and deep-dive their specific stack</li>
+<li>[ ] Do 3 full mock interviews with your questions and time yourself</li>
+<li>[ ] Prepare 4 STAR behavioral stories with quantified impact metrics</li>
+</ul>
+<hr />
+<p><em>Document maintained by the Fleet Command System — Project Cracker</em>
+<em>Last updated: by Adam (PM) — auto-updated on each major prep session</em></p>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                const taskText = e.target.parentElement.textContent.trim();
+                fetch('/update_kanban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task: taskText, checked: e.target.checked })
+                }).then(r => r.json()).then(data => {
+                    console.log('Sync complete');
+                    if (window.location.href.includes('KANBAN')) location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

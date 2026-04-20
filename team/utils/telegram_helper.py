@@ -39,13 +39,24 @@ def get_updates(token):
 
 if __name__ == "__main__":
     load_dotenv()
-    bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+    dev_token = os.getenv("DEV_BOT_TOKEN")
+    updates_token = os.getenv("UPDATES_BOT_TOKEN")
     
-    if not bot_token:
-        print("Error: TELEGRAM_BOT_TOKEN not found in .env file.")
-        print("Please create a .env file with your token or provide it as an argument.")
-        token_input = input("Enter Bot Token (or press Enter to exit): ").strip()
-        if token_input:
-            get_updates(token_input)
+    print("--- Telegram Bot Helper ---")
+    print("1. Check Dev Team Bot")
+    print("2. Check Job Updates Bot")
+    print("3. Enter manual token")
+    
+    choice = input("Select an option (1-3): ").strip()
+    
+    if choice == "1":
+        if dev_token: get_updates(dev_token)
+        else: print("DEV_BOT_TOKEN not found in .env")
+    elif choice == "2":
+        if updates_token: get_updates(updates_token)
+        else: print("UPDATES_BOT_TOKEN not found in .env")
+    elif choice == "3":
+        token_input = input("Enter Bot Token: ").strip()
+        if token_input: get_updates(token_input)
     else:
-        get_updates(bot_token)
+        print("Invalid choice.")
